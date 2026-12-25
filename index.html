@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>258 Text Summarizer - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="6" fill="#17263b"/><rect x="13" y="13" width="38" height="5" rx="2" fill="#f2f0e6"/><rect x="13" y="23" width="38" height="5" rx="2" fill="#8fa3ba"/><rect x="13" y="33" width="26" height="5" rx="2" fill="#e8a33d"/><rect x="13" y="43" width="18" height="5" rx="2" fill="#e8a33d"/><path d="M44 40 L52 48 L44 56" fill="none" stroke="#f2f0e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 258 - AI</p>
+    <h1>Text Summarizer</h1>
+    <p class="sub">An extractive summarizer that scores every sentence by word frequency and keeps the highest scoring original sentences, in their original order.</p>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Honest label:</strong> this is a local, classical extractive demo. It is not a cloud LLM and it does not rewrite or understand meaning. It picks original sentences only, so wording never changes. Everything runs offline in your browser.
+  </section>
+
+  <section class="card">
+    <div class="row between">
+      <h2>Article text</h2>
+      <label>Sample article
+        <select id="sampleSelect">
+          <option value="">Choose a sample...</option>
+          <option value="0">Sample 1: Solar power in small towns</option>
+          <option value="1">Sample 2: Why sleep matters</option>
+          <option value="2">Sample 3: Local library reopening</option>
+        </select>
+      </label>
+    </div>
+    <textarea id="inputText" rows="12" placeholder="Paste an article of at least 3 sentences and 40 words here..."></textarea>
+    <div class="row between wrap">
+      <p id="inputMeta" class="muted">0 words - 0 sentences</p>
+      <p id="errorMsg" class="error" role="alert"></p>
+    </div>
+    <div class="controls">
+      <label class="sliderLabel">Summary length: <strong id="lengthLabel">3 sentences</strong>
+        <input id="lengthRange" type="range" min="1" max="10" step="1" value="3">
+      </label>
+      <button type="button" id="btnSummarize" class="primary">Summarize</button>
+      <button type="button" id="btnClear">Clear</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <div class="row between wrap">
+      <h2>Summary (original sentences)</h2>
+      <button type="button" id="btnCopy">Copy summary</button>
+    </div>
+    <p id="copyMsg" class="muted"></p>
+    <div id="summaryOut" class="summary"></div>
+
+    <h3>Compression statistics</h3>
+    <div class="stats" id="statsGrid"></div>
+
+    <h3>Keywords (by frequency)</h3>
+    <div id="keywordOut" class="chips"></div>
+
+    <h3>Sentence scores</h3>
+    <p class="muted">Score = sum of normalized word frequencies in the sentence, divided by the square root of its content-word count. Higher means the sentence carries more of the article's repeated key terms. Selected sentences are marked.</p>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>#</th><th>Sentence</th><th>Score</th><th>In summary</th></tr></thead>
+        <tbody id="scoreBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row between wrap">
+      <h2>History</h2>
+      <button type="button" id="btnClearHistory">Clear history</button>
+    </div>
+    <p class="muted">Past summaries are saved only in this browser (localStorage). Click one to view it again.</p>
+    <div id="historyList"></div>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
